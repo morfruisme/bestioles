@@ -1,0 +1,2 @@
+[keys.normal.space]
+m = ':sh out=$(make 2>&1) || echo "$out"'
