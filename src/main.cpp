@@ -1,13 +1,14 @@
-#include <raylib.h>
+#include "render.h"
+#include "main.h"
+
+bool quit = false;
 
 int main() {
-  InitWindow(100, 100, "bestioles");
+  ClockThread c;
+  RenderThread<RENDER_RATE> r(c);
 
-  while (!WindowShouldClose()) {
-    BeginDrawing();
-    ClearBackground(BLUE);
-    EndDrawing();
-  }
-    
+  c.start();
+  r.start();
+  
   return 0;
 }
