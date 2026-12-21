@@ -1,38 +1,29 @@
 #pragma once
 
+#include <cstdint>
 #include <raylib.h>
 
-#include "main.h"
+#include "game.h"
 
 
 
 void render_hud(int frame);
 
-template<uint32_t rate>
-class RenderThread : public FixedRateThread<rate> {
-  int frame = 0;
-  
-  void run() override { 
+namespace render {
+  void inline init() {
     InitWindow(WIDTH, HEIGHT, "bestioles");
+  }
 
-    while (!quit && !WindowShouldClose()) {
-      this->sem.acquire();
-    
+  bool inline render(int32_t frame) {
       BeginDrawing();
       ClearBackground(WHITE);
       render_hud(frame);
       EndDrawing();
 
-      frame++;
-    }
-
-    CloseWindow();
-    quit = true;
+      if (WindowShouldClose()) {
+        CloseWindow();
+        return true;
+      }
+      return false;
   }
-
-  public:
-  RenderThread(ClockThread& c) : FixedRateThread<rate>(c) {}
-};
-
-
-
+}

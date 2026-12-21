@@ -1,3 +1,8 @@
+theme = "ferra"
+
+[editor]
+shell = ["fish", "-c"]
+
 [keys.normal.space]
-m = ':sh out=$(make 2>&1) || echo "$out"'
-M = ':sh out=$(make 2>&1) || { echo "$out"; false; } && { out=$(./build/game 2>&1) || echo "$out"; }'
+m = ":sh ~/Documents/bestioles/.helix/make.fish" # hardcoded bc no %{workspace_directrory}
+M = ":sh ~/Documents/bestioles/.helix/make.fish run"

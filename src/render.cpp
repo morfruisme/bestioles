@@ -1,4 +1,5 @@
 #include "render.h"
+#include <cstdlib>
 
 int pos_mod(int a, int b) {
   int r = a % b;
